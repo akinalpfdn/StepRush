@@ -1,0 +1,36 @@
+export const en = {
+  common: {
+    steps: 'Steps',
+    total: 'Total',
+    daily: 'Daily',
+    streak: 'Streak',
+    rank: 'Rank',
+    mmr: 'MMR',
+    activity: 'My Activity',
+    races: 'My Races',
+    info: 'Statistics',
+  },
+  activity: {
+    totalSteps: 'Total Steps',
+    dailyGoal: 'Daily Goal',
+    currentStreak: 'Current Streak',
+    bestStreak: 'Best Streak',
+    stepsToday: 'Steps Today',
+    goalProgress: 'Goal Progress',
+  },
+  ranks: {
+    bronze: 'Bronze',
+    silver: 'Silver',
+    gold: 'Gold',
+    platinum: 'Platinum',
+    diamond: 'Diamond',
+    master: 'Master',
+    grandmaster: 'Grandmaster',
+  },
+  races: {
+    activeRaces: 'Active Races',
+    createRace: 'Create Race',
+    joinRace: 'Join Race',
+    raceHistory: 'Race History',
+  },
+};

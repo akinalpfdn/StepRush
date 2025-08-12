@@ -1,0 +1,36 @@
+export const tr = {
+  common: {
+    steps: 'Adım',
+    total: 'Toplam',
+    daily: 'Günlük',
+    streak: 'Serilerin',
+    rank: 'Rütbe',
+    mmr: 'MMR',
+    activity: 'Aktivitem',
+    races: 'Yarışlarım',
+    info: 'İstatistikler',
+  },
+  activity: {
+    totalSteps: 'Toplam Adım',
+    dailyGoal: 'Günlük Hedef',
+    currentStreak: 'Mevcut Seri',
+    bestStreak: 'En İyi Seri',
+    stepsToday: 'Bugünkü Adımlar',
+    goalProgress: 'Hedef İlerlemesi',
+  },
+  ranks: {
+    bronze: 'Bronz',
+    silver: 'Gümüş',
+    gold: 'Altın',
+    platinum: 'Platin',
+    diamond: 'Elmas',
+    master: 'Usta',
+    grandmaster: 'Büyük Usta',
+  },
+  races: {
+    activeRaces: 'Aktif Yarışlar',
+    createRace: 'Yarış Oluştur',
+    joinRace: 'Yarışa Katıl',
+    raceHistory: 'Yarış Geçmişi',
+  },
+};
