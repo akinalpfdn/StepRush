@@ -3,15 +3,15 @@ export interface UserStats {
   dailySteps: number;
   currentStreak: number;
   bestStreak: number;
-  mmr: number;
+  Rating: number;
   rank: Rank;
   dailyGoal: number;
 }
 
 export interface Rank {
   name: string;
-  minMmr: number;
-  maxMmr: number;
+  minRating: number;
+  maxRating: number;
   color: string;
 }
 

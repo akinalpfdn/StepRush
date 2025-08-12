@@ -5,7 +5,7 @@ export const tr = {
     daily: 'Günlük',
     streak: 'Serilerin',
     rank: 'Rütbe',
-    mmr: 'MMR',
+    Rating: 'Rating',
     activity: 'Aktivitem',
     races: 'Yarışlarım',
     info: 'İstatistikler',

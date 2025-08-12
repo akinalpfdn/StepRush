@@ -3,47 +3,47 @@ import { Rank } from '../types';
 export const RANKS: Rank[] = [
   {
     name: 'Bronz',
-    minMmr: 0,
-    maxMmr: 799,
+    minRating: 0,
+    maxRating: 799,
     color: '#cd7f32',
   },
   {
     name: 'Gümüş',
-    minMmr: 800,
-    maxMmr: 1199,
+    minRating: 800,
+    maxRating: 1199,
     color: '#c0c0c0',
   },
   {
     name: 'Altın',
-    minMmr: 1200,
-    maxMmr: 1599,
+    minRating: 1200,
+    maxRating: 1599,
     color: '#ffd700',
   },
   {
     name: 'Platin',
-    minMmr: 1600,
-    maxMmr: 1999,
+    minRating: 1600,
+    maxRating: 1999,
     color: '#e5e4e2',
   },
   {
     name: 'Elmas',
-    minMmr: 2000,
-    maxMmr: 2499,
+    minRating: 2000,
+    maxRating: 2499,
     color: '#b9f2ff',
   },
   {
     name: 'Usta',
-    minMmr: 2500,
-    maxMmr: 2999,
+    minRating: 2500,
+    maxRating: 2999,
     color: '#ff6b6b',
   },
   {
     name: 'Büyük Usta',
-    minMmr: 3000,
-    maxMmr: Infinity,
+    minRating: 3000,
+    maxRating: Infinity,
     color: '#ff1493',
   },
 ];
 
-export const DEFAULT_MMR = 800;
+export const DEFAULT_Rating = 800;
 export const DAILY_GOAL = 5000;

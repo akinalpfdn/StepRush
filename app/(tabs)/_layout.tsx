@@ -22,12 +22,12 @@ export default function TabLayout() {
         tabBarBackground: TabBarBackground,
         tabBarStyle: Platform.select({
           ios: {
-            backgroundColor: '#FBF3D5', // text-warm-900 equivalent 
+            backgroundColor: '#F5F5F5', // Custom light gray background
             height: 60,
             paddingBottom: 11, 
           },
           default: {
-            backgroundColor: '#FCF8DD', // text-warm-900 equivalent 
+            backgroundColor: '#F5F5F5', // Custom light gray background
             height: 60,
             paddingBottom: 11, 
           },

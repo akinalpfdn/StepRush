@@ -5,7 +5,7 @@ export const en = {
     daily: 'Daily',
     streak: 'Streak',
     rank: 'Rank',
-    mmr: 'MMR',
+    Rating: 'Rating',
     activity: 'My Activity',
     races: 'My Races',
     info: 'Statistics',

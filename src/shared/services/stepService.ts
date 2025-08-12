@@ -1,15 +1,15 @@
-import { DAILY_GOAL, DEFAULT_MMR } from '../constants/ranks';
+import { DAILY_GOAL, DEFAULT_Rating } from '../constants/ranks';
 import { DailyStepData, UserStats } from '../types';
-import { getRankByMmr } from '../utils/rankUtils';
+import { getRankByRating } from '../utils/rankUtils';
 
 // Mock data - gerçek uygulamada bu veriler API'den gelecek
 export const mockUserStats: UserStats = {
-  totalSteps: 125000,
+  totalSteps: 125782,
   dailySteps: 3200,
   currentStreak: 7,
   bestStreak: 15,
-  mmr: DEFAULT_MMR,
-  rank: getRankByMmr(DEFAULT_MMR),
+  Rating: DEFAULT_Rating,
+  rank: getRankByRating(DEFAULT_Rating),
   dailyGoal: DAILY_GOAL,
 };
 
