@@ -1,6 +1,7 @@
 import { DAILY_GOAL, DEFAULT_Rating } from '../constants/ranks';
 import { DailyStepData, UserStats } from '../types';
 import { getRankByRating } from '../utils/rankUtils';
+import { HealthService } from './healthService';
 
 // Mock data - gerçek uygulamada bu veriler API'den gelecek
 export const mockUserStats: UserStats = {
@@ -24,22 +25,89 @@ export const mockDailyData: DailyStepData[] = [
 ];
 
 export class StepService {
+  private static isInitialized = false;
+
+  private static async initializeHealthServices(): Promise<void> {
+    if (!this.isInitialized) {
+      try {
+        await HealthService.initialize();
+        this.isInitialized = true;
+      } catch (error) {
+        console.warn('Health services initialization failed, using mock data:', error);
+      }
+    }
+  }
+
   static async getUserStats(): Promise<UserStats> {
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await this.initializeHealthServices();
+    
+    try {
+      const isHealthAvailable = await HealthService.isAvailable();
+      
+      if (isHealthAvailable) {
+        const dailySteps = await HealthService.getTodaySteps();
+        const totalSteps = await HealthService.getTotalSteps();
+        
+        // Calculate current streak and best streak (simplified logic)
+        const weeklyData = await HealthService.getWeeklySteps();
+        const currentStreak = this.calculateCurrentStreak(weeklyData);
+        const bestStreak = Math.max(currentStreak, mockUserStats.bestStreak);
+        
+        return {
+          totalSteps,
+          dailySteps,
+          currentStreak,
+          bestStreak,
+          Rating: DEFAULT_Rating,
+          rank: getRankByRating(DEFAULT_Rating),
+          dailyGoal: DAILY_GOAL,
+        };
+      }
+    } catch (error) {
+      console.warn('Failed to get real health data, using mock data:', error);
+    }
+    
+    // Fallback to mock data
     return mockUserStats;
   }
 
   static async getDailyData(days: number = 7): Promise<DailyStepData[]> {
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 300));
+    await this.initializeHealthServices();
+    
+    try {
+      const isHealthAvailable = await HealthService.isAvailable();
+      
+      if (isHealthAvailable) {
+        const weeklyData = await HealthService.getWeeklySteps();
+        return weeklyData.slice(-days);
+      }
+    } catch (error) {
+      console.warn('Failed to get real daily data, using mock data:', error);
+    }
+    
+    // Fallback to mock data
     return mockDailyData.slice(-days);
   }
 
   static async updateDailySteps(steps: number): Promise<void> {
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 200));
+    // This method is mainly for testing, real step data comes from health services
     mockUserStats.dailySteps = steps;
     mockUserStats.totalSteps += steps;
+  }
+
+  private static calculateCurrentStreak(dailyData: DailyStepData[]): number {
+    let streak = 0;
+    const goal = DAILY_GOAL;
+    
+    // Calculate streak from most recent days
+    for (let i = dailyData.length - 1; i >= 0; i--) {
+      if (dailyData[i].steps >= goal) {
+        streak++;
+      } else {
+        break;
+      }
+    }
+    
+    return streak;
   }
 }
