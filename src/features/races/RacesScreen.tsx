@@ -1,46 +1,47 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
+import { commonStyles } from '../../shared/styles/theme';
 
 export const RacesScreen: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <ScrollView className="flex-1 bg-cream-50">
-      <View className="p-4">
-        <Text className="text-2xl font-bold text-warm-900 mb-6">
+    <ScrollView style={[commonStyles.flex1, commonStyles.bgCream50]}>
+      <View style={commonStyles.p4}>
+        <Text style={[commonStyles.text2xl, commonStyles.fontBold, commonStyles.textWarm900, commonStyles.mb6]}>
           {t('common.races')}
         </Text>
         
         {/* Placeholder content */}
-        <View className="bg-white rounded-xl p-6 shadow-sm border border-cream-200">
-          <Text className="text-lg font-semibold text-warm-900 mb-2">
+        <View style={[commonStyles.bgWhite, commonStyles.roundedXl, commonStyles.p6, commonStyles.shadowSm, commonStyles.borderCream200]}>
+          <Text style={[commonStyles.textLg, commonStyles.fontSemibold, commonStyles.textWarm900, commonStyles.mb2]}>
             🏃‍♂️ {t('races.activeRaces')}
           </Text>
-          <Text className="text-warm-600 mb-4">
+          <Text style={[commonStyles.textWarm600, commonStyles.mb4]}>
             Henüz aktif yarışınız bulunmuyor.
           </Text>
           
-          <View className="space-y-3">
-            <View className="bg-primary-50 rounded-lg p-3">
-              <Text className="text-primary-800 font-medium">
+          <View style={commonStyles.spaceY3}>
+            <View style={[commonStyles.bgPrimary50, commonStyles.roundedLg, commonStyles.p3]}>
+              <Text style={[commonStyles.textPrimary800, commonStyles.fontMedium]}>
                 ➕ {t('races.createRace')}
               </Text>
             </View>
             
-            <View className="bg-green-50 rounded-lg p-3">
-              <Text className="text-green-800 font-medium">
+            <View style={[commonStyles.bgGreen50, commonStyles.roundedLg, commonStyles.p3]}>
+              <Text style={[commonStyles.textGreen800, commonStyles.fontMedium]}>
                 🏁 {t('races.joinRace')}
               </Text>
             </View>
           </View>
         </View>
         
-        <View className="mt-6 bg-white rounded-xl p-6 shadow-sm border border-cream-200">
-          <Text className="text-lg font-semibold text-warm-900 mb-2">
+        <View style={[commonStyles.mt6, commonStyles.bgWhite, commonStyles.roundedXl, commonStyles.p6, commonStyles.shadowSm, commonStyles.borderCream200]}>
+          <Text style={[commonStyles.textLg, commonStyles.fontSemibold, commonStyles.textWarm900, commonStyles.mb2]}>
             📊 {t('races.raceHistory')}
           </Text>
-          <Text className="text-warm-600">
+          <Text style={commonStyles.textWarm600}>
             Yarış geçmişiniz burada görünecek.
           </Text>
         </View>

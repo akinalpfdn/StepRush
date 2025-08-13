@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 interface CircularProgressProps {
@@ -27,7 +27,7 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
-    <View className="items-center justify-center">
+    <View style={styles.container}>
       <Svg width={size} height={size}>
         {/* Background circle */}
         <Circle
@@ -53,10 +53,10 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
         />
       </Svg>
       
-      <View className="absolute items-center justify-center">
+      <View style={styles.contentContainer}>
         {children}
         {showPercentage && (
-          <Text className="text-lg font-bold text-gray-800 dark:text-gray-200">
+          <Text style={styles.percentageText}>
             {Math.round(progress)}%
           </Text>
         )}
@@ -64,3 +64,20 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  contentContainer: {
+    position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  percentageText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#374151',
+  },
+});
